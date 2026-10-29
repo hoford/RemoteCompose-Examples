@@ -38,6 +38,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 CATALOG = ROOT / "catalog"
+
+# guidance/ is for material an agent READS BEFORE writing a document — what the operators
+# are, what they mean, which ones bite. catalog/ is for finding documents. The two answer
+# different questions and an agent needs the first one resident, so they are kept apart:
+# ops.json is nine kilobytes and meant to stay loaded, while corpus.jsonl is half a
+# megabyte and meant to be searched.
+GUIDANCE = ROOT / "guidance"
 SHARD_SIZE = 500
 
 RC2JSON = os.environ.get(
@@ -914,7 +921,7 @@ def write_command_index() -> None:
 
 
 def write_expression_index() -> None:
-    """catalog/by-expression.json - expression FUNCTION -> documents that use it.
+    """guidance/by-expression.json - expression FUNCTION -> documents that use it.
 
     by-command.json indexes JSON keys, which is the right vocabulary for commands and
     completely blind to expressions: an expression is a string living inside a field, so
@@ -962,7 +969,8 @@ def write_expression_index() -> None:
         top = sorted(fields.get(k, {}).items(), key=lambda kv: -kv[1])[:4]
         out[k] = {"n": len(docs), "examples": sorted(docs)[:25],
                   "fields": [f for f, _ in top]}
-    (CATALOG / "by-expression.json").write_text(
+    GUIDANCE.mkdir(exist_ok=True)
+    (GUIDANCE / "by-expression.json").write_text(
         json.dumps(out, separators=(",", ":")) + "\n")
     used = sum(1 for v in out.values() if v["n"])
     print(f"  by-expression.json: {used}/{len(out)} functions have an example")
@@ -975,7 +983,7 @@ PROSE_KEYS = {"contentDescription", "description", "title", "text", "rem", "comm
 
 
 def write_ops_index() -> None:
-    """catalog/ops.json - the one-fetch index of everything an author can write.
+    """guidance/ops.json - the one-fetch index of everything an author can write.
 
     Two tiers, because an agent's cost is round-trips and resident context. This is tier
     one: every expression function and every JSON command, one line each, small enough to
@@ -988,10 +996,10 @@ def write_ops_index() -> None:
     documented argument-order traps are of exactly that kind, and they are the single most
     expensive thing to get wrong, because the document still compiles and still renders.
     """
-    notes = json.loads((CATALOG / "op-notes.json").read_text())["functions"]
+    notes = json.loads((GUIDANCE / "op-notes.json").read_text())["functions"]
     schema = json.loads((CATALOG / "schema.json").read_text())
     traps = schema["expressions"]["argumentOrderTraps"]
-    by_expr = json.loads((CATALOG / "by-expression.json").read_text())
+    by_expr = json.loads((GUIDANCE / "by-expression.json").read_text())
     by_cmd = json.loads((CATALOG / "by-command.json").read_text())
 
     ops = {}
@@ -1040,7 +1048,7 @@ def write_ops_index() -> None:
                     "argument ORDER, which is where documents silently go wrong."),
            "maxRpnTokens": schema["expressions"]["maxRpnTokens"],
            "counts": {"expression": len(ops), "command": len(cmds)},
-           "lookup": {"expression": "catalog/by-expression.json",
+           "lookup": {"expression": "guidance/by-expression.json",
                       "command": "catalog/by-command.json"},
            "unlistedKeys": {"n": len(unlisted),
                             "note": ("JSON keys the corpus uses that the schema does not "
@@ -1049,7 +1057,7 @@ def write_ops_index() -> None:
                             "sample": unlisted[:12]},
            "expressions": ops,
            "commands": cmds}
-    (CATALOG / "ops.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
+    (GUIDANCE / "ops.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
     noex = [k for k, v in ops.items()
             if not v["examples"] and not v.get("blocked") and not v.get("alias")]
     print(f"  ops.json: {len(ops)} expression functions, {len(cmds)} commands, "
@@ -1102,7 +1110,7 @@ def _ops_checks() -> list[tuple[str, bool, str]]:
     document is worse than one that points nowhere: it costs a fetch to find that out.
     """
     out = []
-    sp, np_, op = (CATALOG / "schema.json"), (CATALOG / "op-notes.json"), (CATALOG / "ops.json")
+    sp, np_, op = (CATALOG / "schema.json"), (GUIDANCE / "op-notes.json"), (GUIDANCE / "ops.json")
     if not (sp.exists() and np_.exists() and op.exists()):
         return [("ops index: built", False, "run `rcx catalog`")]
     funcs = set(json.loads(sp.read_text())["expressions"]["functions"])

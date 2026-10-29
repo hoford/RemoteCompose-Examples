@@ -21,39 +21,27 @@ To create a new RemoteCompose document:
 Check the interface itself first with `playground.html?agent=1&test=1`. If you cannot run
 scripts in a page, use `node tools/rc.mjs validate` instead — same converter, same verdicts.
 
-## Looking up an operator
+## Guidance
 
-Two fetches, never a grep.
+`guidance/` is what to read before writing a document — what the operators are, what they
+mean, and which ones bite. Start at `guidance/README.md`.
 
-`catalog/ops.json` (9 KB) is what exists. Every expression function with its signature,
-a one-line gloss and a use count; every command the schema knows with a use count. Small
-enough to keep loaded while you decide what to use.
+Two fetches answer the two questions, and neither is a grep. `guidance/ops.json` (9 KB) is
+what EXISTS: every expression function with its signature and a one-line gloss, every
+command the schema knows, with use counts — small enough to keep loaded while deciding.
+`guidance/by-expression.json` is who USES it: function to documents, plus the fields it
+appears in. That second index is one `catalog/by-command.json` cannot provide, because it
+indexes JSON keys and an expression is a string inside a field.
 
-**The signatures give argument ORDER, and that is the point.** Three of the four documented
-traps are functions whose arguments are not in the order the name implies — `clamp` takes
-its value LAST, so `clamp(x, 0, 1)` is 0; `ifElse` takes its condition last; `smooth_step`
-takes its value first and then max before min. None of these fail to compile. They render
-the wrong picture quietly. The orders here were read off the player's own stack arithmetic
-rather than from prose, and `arity` is cross-checked against it.
+**The signatures give argument ORDER, which is where documents silently go wrong.**
+`clamp` takes its value LAST, so `clamp(x, 0, 1)` is 0. `ifElse` takes its condition last.
+`smooth_step` takes value first and then max before min — backwards from GLSL. None of
+these fail to compile; they render the wrong picture quietly. The orders were read off the
+player's own stack arithmetic rather than from prose.
 
-`catalog/by-expression.json` is who uses it. Function → documents, plus the FIELDS it
-appears in, so you can see where an expression is legal before writing one. This is the
-index `by-command.json` cannot provide: an expression is a string inside a field, so no
-amount of key indexing sees `fract`.
-
-```
-ops.json          -> "what exists, and which will bite me"      one fetch, stays loaded
-by-expression.json-> "show me fract in use, in which fields"    one fetch, on demand
-by-command.json   -> same, for JSON commands                    one fetch, on demand
-```
-
-Both are rebuilt by `rcx catalog` from the converter's tables, the schema and the corpus,
-so they cannot drift from the documents they describe. `rcx verify` fails if a function has
-no signature or an index cites a document that is gone.
-
-Known gaps, which the index reports rather than hides: 11 of the 43 expression functions
-and 23 of the 77 commands have no example anywhere in the corpus. `smooth_step` is one of
-them — a documented trap with nothing to copy.
+`guidance/README.md` also covers loops, conditionals, and what is and is not known about
+particles and actions. Both indexes are rebuilt by `rcx catalog` and cannot drift; `rcx
+verify` fails on a function with no signature or an index citing a document that is gone.
 
 ## Recipes
 
