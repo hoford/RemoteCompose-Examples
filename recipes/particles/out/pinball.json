@@ -1,0 +1,839 @@
+{
+ "header": {
+  "width": 400,
+  "height": 560,
+  "apiLevel": 7,
+  "profiles": 512,
+  "contentDescription": "A pinball table built from a single particle and nine surfaces, each defined by two coordinates. The ball falls under gravity and reflects off every surface it meets; a surface lights up on the frame it is struck. #particles #physics #game"
+ },
+ "root": [
+  {
+   "box": {
+    "modifiers": [
+     "fillMaxSize"
+    ],
+    "children": [
+     {
+      "type": "canvas",
+      "modifiers": [
+       "fillMaxSize"
+      ],
+      "commands": [
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF0A0E16"
+          },
+          {
+           "style": "fill"
+          }
+         ]
+        }
+       },
+       {
+        "drawRect": {
+         "left": 0,
+         "top": 0,
+         "right": 400,
+         "bottom": 560
+        }
+       },
+       {
+        "rem": "impulse runs once: it seeds the particle system."
+       },
+       {
+        "impulse": {
+         "duration": 1000000,
+         "start": 0,
+         "commands": [
+          {
+           "createParticles": {
+            "id": "ball",
+            "variables": [
+             "px",
+             "py",
+             "vn",
+             "vx",
+             "vy",
+             "d0",
+             "s0",
+             "d1",
+             "s1",
+             "d2",
+             "s2",
+             "d3",
+             "s3",
+             "d4",
+             "s4",
+             "d5",
+             "s5",
+             "d6",
+             "s6",
+             "d7",
+             "s7",
+             "d8",
+             "s8"
+            ],
+            "initialValues": [
+             "200",
+             "90",
+             "0",
+             "2.6",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0",
+             "0"
+            ],
+            "count": 1
+           }
+          }
+         ]
+        }
+       },
+       {
+        "rem": "impulseProcess runs every frame for the duration."
+       },
+       {
+        "impulseProcess": {
+         "commands": [
+          {
+           "paint": {
+            "ops": [
+             {
+              "color": "#FF5C8CB0"
+             },
+             {
+              "style": "stroke"
+             },
+             {
+              "width": 2.0
+             }
+            ]
+           }
+          },
+          {
+           "drawPath": {
+            "path": "M 12.0 12.0 L 12.0 548.0"
+           }
+          },
+          {
+           "drawPath": {
+            "path": "M 388.0 548.0 L 388.0 12.0"
+           }
+          },
+          {
+           "drawPath": {
+            "path": "M 388.0 12.0 L 12.0 12.0"
+           }
+          },
+          {
+           "drawPath": {
+            "path": "M 12.0 548.0 L 388.0 548.0"
+           }
+          },
+          {
+           "drawPath": {
+            "path": "M 12.0 300.0 L 150.0 392.0"
+           }
+          },
+          {
+           "drawPath": {
+            "path": "M 388.0 300.0 L 250.0 392.0"
+           }
+          },
+          {
+           "drawPath": {
+            "path": "M 150.0 150.0 L 250.0 150.0"
+           }
+          },
+          {
+           "drawPath": {
+            "path": "M 12.0 470.0 L 120.0 548.0"
+           }
+          },
+          {
+           "drawPath": {
+            "path": "M 388.0 470.0 L 280.0 548.0"
+           }
+          },
+          {
+           "rem": "particlesLoop: one equation per variable, every frame."
+          },
+          {
+           "particlesLoop": {
+            "system": "@ball",
+            "equations": [
+             "px + vx",
+             "py + vy",
+             "vn",
+             "vx * 0.9740",
+             "(vy + 0.1600) * 0.9740",
+             "px * 1.000000 + py * -0.000000 - 12.0000",
+             "px * 0.000000 + py * 1.000000 - 12.0000",
+             "px * -1.000000 + py * -0.000000 - -388.0000",
+             "px * 0.000000 + py * -1.000000 - -548.0000",
+             "px * 0.000000 + py * 1.000000 - 12.0000",
+             "px * -1.000000 + py * 0.000000 - -388.0000",
+             "px * 0.000000 + py * -1.000000 - -548.0000",
+             "px * 1.000000 + py * 0.000000 - 12.0000",
+             "px * 0.554700 + py * -0.832050 - -242.9587",
+             "px * 0.832050 + py * 0.554700 - 176.3947",
+             "px * -0.554700 + py * -0.832050 - -464.8388",
+             "px * -0.832050 + py * 0.554700 - -156.4255",
+             "px * -0.000000 + py * 1.000000 - 150.0000",
+             "px * 1.000000 + py * 0.000000 - 150.0000",
+             "px * 0.585491 + py * -0.810679 - -373.9934",
+             "px * 0.810679 + py * 0.585491 - 284.9087",
+             "px * -0.585491 + py * -0.810679 - -608.1896",
+             "px * -0.810679 + py * 0.585491 - -39.3630"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#30FFE9A8"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawCircle": {
+               "cx": "px",
+               "cy": "py",
+               "radius": 13.299999999999999
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFE9A8"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawCircle": {
+               "cx": "px",
+               "cy": "py",
+               "radius": 7.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "surface 0: (12,12)-(12,548)"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@ball",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(7.00, abs(d0)) * step(0, vx * 1.000000 + vy * -0.000000) * step(s0, 0) * step(536.000, s0)",
+            "then1": [
+             "px + 1.000000 * (7.00 - abs(d0))",
+             "py + -0.000000 * (7.00 - abs(d0))",
+             "vx * 1.000000 + vy * -0.000000",
+             "vx - 2.000000 * vn",
+             "vy - -0.000000 * vn",
+             "d0",
+             "s0",
+             "d1",
+             "s1",
+             "d2",
+             "s2",
+             "d3",
+             "s3",
+             "d4",
+             "s4",
+             "d5",
+             "s5",
+             "d6",
+             "s6",
+             "d7",
+             "s7",
+             "d8",
+             "s8"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF8FD4FF"
+                },
+                {
+                 "style": "stroke"
+                },
+                {
+                 "width": 3.0
+                }
+               ]
+              }
+             },
+             {
+              "drawPath": {
+               "path": "M 12.0 12.0 L 12.0 548.0"
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "surface 1: (388,548)-(388,12)"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@ball",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(7.00, abs(d1)) * step(0, vx * -1.000000 + vy * -0.000000) * step(s1, 0) * step(536.000, s1)",
+            "then1": [
+             "px + -1.000000 * (7.00 - abs(d1))",
+             "py + -0.000000 * (7.00 - abs(d1))",
+             "vx * -1.000000 + vy * -0.000000",
+             "vx - -2.000000 * vn",
+             "vy - -0.000000 * vn",
+             "d0",
+             "s0",
+             "d1",
+             "s1",
+             "d2",
+             "s2",
+             "d3",
+             "s3",
+             "d4",
+             "s4",
+             "d5",
+             "s5",
+             "d6",
+             "s6",
+             "d7",
+             "s7",
+             "d8",
+             "s8"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF8FD4FF"
+                },
+                {
+                 "style": "stroke"
+                },
+                {
+                 "width": 3.0
+                }
+               ]
+              }
+             },
+             {
+              "drawPath": {
+               "path": "M 388.0 548.0 L 388.0 12.0"
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "surface 2: (388,12)-(12,12)"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@ball",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(7.00, abs(d2)) * step(0, vx * 0.000000 + vy * 1.000000) * step(s2, 0) * step(376.000, s2)",
+            "then1": [
+             "px + 0.000000 * (7.00 - abs(d2))",
+             "py + 1.000000 * (7.00 - abs(d2))",
+             "vx * 0.000000 + vy * 1.000000",
+             "vx - 0.000000 * vn",
+             "vy - 2.000000 * vn",
+             "d0",
+             "s0",
+             "d1",
+             "s1",
+             "d2",
+             "s2",
+             "d3",
+             "s3",
+             "d4",
+             "s4",
+             "d5",
+             "s5",
+             "d6",
+             "s6",
+             "d7",
+             "s7",
+             "d8",
+             "s8"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF8FD4FF"
+                },
+                {
+                 "style": "stroke"
+                },
+                {
+                 "width": 3.0
+                }
+               ]
+              }
+             },
+             {
+              "drawPath": {
+               "path": "M 388.0 12.0 L 12.0 12.0"
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "surface 3: (12,548)-(388,548)"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@ball",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(7.00, abs(d3)) * step(0, vx * 0.000000 + vy * -1.000000) * step(s3, 0) * step(376.000, s3)",
+            "then1": [
+             "px + 0.000000 * (7.00 - abs(d3))",
+             "py + -1.000000 * (7.00 - abs(d3))",
+             "vx * 0.000000 + vy * -1.000000",
+             "vx - 0.000000 * vn",
+             "vy - -2.000000 * vn",
+             "d0",
+             "s0",
+             "d1",
+             "s1",
+             "d2",
+             "s2",
+             "d3",
+             "s3",
+             "d4",
+             "s4",
+             "d5",
+             "s5",
+             "d6",
+             "s6",
+             "d7",
+             "s7",
+             "d8",
+             "s8"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF8FD4FF"
+                },
+                {
+                 "style": "stroke"
+                },
+                {
+                 "width": 3.0
+                }
+               ]
+              }
+             },
+             {
+              "drawPath": {
+               "path": "M 12.0 548.0 L 388.0 548.0"
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "surface 4: (12,300)-(150,392)"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@ball",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(7.00, abs(d4)) * step(0, vx * 0.554700 + vy * -0.832050) * step(s4, 0) * step(165.855, s4)",
+            "then1": [
+             "px + 0.554700 * (7.00 - abs(d4))",
+             "py + -0.832050 * (7.00 - abs(d4))",
+             "vx * 0.554700 + vy * -0.832050",
+             "vx - 1.109400 * vn",
+             "vy - -1.664101 * vn",
+             "d0",
+             "s0",
+             "d1",
+             "s1",
+             "d2",
+             "s2",
+             "d3",
+             "s3",
+             "d4",
+             "s4",
+             "d5",
+             "s5",
+             "d6",
+             "s6",
+             "d7",
+             "s7",
+             "d8",
+             "s8"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF8FD4FF"
+                },
+                {
+                 "style": "stroke"
+                },
+                {
+                 "width": 3.0
+                }
+               ]
+              }
+             },
+             {
+              "drawPath": {
+               "path": "M 12.0 300.0 L 150.0 392.0"
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "surface 5: (388,300)-(250,392)"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@ball",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(7.00, abs(d5)) * step(0, vx * -0.554700 + vy * -0.832050) * step(s5, 0) * step(165.855, s5)",
+            "then1": [
+             "px + -0.554700 * (7.00 - abs(d5))",
+             "py + -0.832050 * (7.00 - abs(d5))",
+             "vx * -0.554700 + vy * -0.832050",
+             "vx - -1.109400 * vn",
+             "vy - -1.664101 * vn",
+             "d0",
+             "s0",
+             "d1",
+             "s1",
+             "d2",
+             "s2",
+             "d3",
+             "s3",
+             "d4",
+             "s4",
+             "d5",
+             "s5",
+             "d6",
+             "s6",
+             "d7",
+             "s7",
+             "d8",
+             "s8"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF8FD4FF"
+                },
+                {
+                 "style": "stroke"
+                },
+                {
+                 "width": 3.0
+                }
+               ]
+              }
+             },
+             {
+              "drawPath": {
+               "path": "M 388.0 300.0 L 250.0 392.0"
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "surface 6: (150,150)-(250,150)"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@ball",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(7.00, abs(d6)) * step(0, vx * -0.000000 + vy * 1.000000) * step(s6, 0) * step(100.000, s6)",
+            "then1": [
+             "px + -0.000000 * (7.00 - abs(d6))",
+             "py + 1.000000 * (7.00 - abs(d6))",
+             "vx * -0.000000 + vy * 1.000000",
+             "vx - -0.000000 * vn",
+             "vy - 2.000000 * vn",
+             "d0",
+             "s0",
+             "d1",
+             "s1",
+             "d2",
+             "s2",
+             "d3",
+             "s3",
+             "d4",
+             "s4",
+             "d5",
+             "s5",
+             "d6",
+             "s6",
+             "d7",
+             "s7",
+             "d8",
+             "s8"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF8FD4FF"
+                },
+                {
+                 "style": "stroke"
+                },
+                {
+                 "width": 3.0
+                }
+               ]
+              }
+             },
+             {
+              "drawPath": {
+               "path": "M 150.0 150.0 L 250.0 150.0"
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "surface 7: (12,470)-(120,548)"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@ball",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(7.00, abs(d7)) * step(0, vx * 0.585491 + vy * -0.810679) * step(s7, 0) * step(133.222, s7)",
+            "then1": [
+             "px + 0.585491 * (7.00 - abs(d7))",
+             "py + -0.810679 * (7.00 - abs(d7))",
+             "vx * 0.585491 + vy * -0.810679",
+             "vx - 1.170981 * vn",
+             "vy - -1.621358 * vn",
+             "d0",
+             "s0",
+             "d1",
+             "s1",
+             "d2",
+             "s2",
+             "d3",
+             "s3",
+             "d4",
+             "s4",
+             "d5",
+             "s5",
+             "d6",
+             "s6",
+             "d7",
+             "s7",
+             "d8",
+             "s8"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF8FD4FF"
+                },
+                {
+                 "style": "stroke"
+                },
+                {
+                 "width": 3.0
+                }
+               ]
+              }
+             },
+             {
+              "drawPath": {
+               "path": "M 12.0 470.0 L 120.0 548.0"
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "surface 8: (388,470)-(280,548)"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@ball",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(7.00, abs(d8)) * step(0, vx * -0.585491 + vy * -0.810679) * step(s8, 0) * step(133.222, s8)",
+            "then1": [
+             "px + -0.585491 * (7.00 - abs(d8))",
+             "py + -0.810679 * (7.00 - abs(d8))",
+             "vx * -0.585491 + vy * -0.810679",
+             "vx - -1.170981 * vn",
+             "vy - -1.621358 * vn",
+             "d0",
+             "s0",
+             "d1",
+             "s1",
+             "d2",
+             "s2",
+             "d3",
+             "s3",
+             "d4",
+             "s4",
+             "d5",
+             "s5",
+             "d6",
+             "s6",
+             "d7",
+             "s7",
+             "d8",
+             "s8"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF8FD4FF"
+                },
+                {
+                 "style": "stroke"
+                },
+                {
+                 "width": 3.0
+                }
+               ]
+              }
+             },
+             {
+              "drawPath": {
+               "path": "M 388.0 470.0 L 280.0 548.0"
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "rem": "the clock drives the repaint: continuousSec() changes every frame."
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF5C8CB0"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "alpha": 0.5
+          }
+         ]
+        }
+       },
+       {
+        "drawRect": {
+         "left": 12,
+         "top": 553,
+         "right": "12 + 376 * fract(continuousSec() / 4)",
+         "bottom": 556
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF42647D"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 11.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "PINBALL  \u00b7  one particle, 9 surfaces of two coordinates  \u00b7  driven by continuousSec()",
+         "x": 14,
+         "y": 546,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

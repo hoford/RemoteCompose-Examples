@@ -1,0 +1,1513 @@
+{
+ "header": {
+  "width": 420,
+  "height": 520,
+  "apiLevel": 7,
+  "profiles": 512,
+  "contentDescription": "A breakout game drawn with one particle: a ball bouncing off four walls and fifteen bricks, each brick going out as it is struck. The bricks' state is carried as one flag per brick on the ball itself, because the comparison operator can only test a particle against values constant for the frame. #particles #physics #game"
+ },
+ "root": [
+  {
+   "box": {
+    "modifiers": [
+     "fillMaxSize"
+    ],
+    "children": [
+     {
+      "type": "canvas",
+      "modifiers": [
+       "fillMaxSize"
+      ],
+      "commands": [
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF0A0E16"
+          },
+          {
+           "style": "fill"
+          }
+         ]
+        }
+       },
+       {
+        "drawRect": {
+         "left": 0,
+         "top": 0,
+         "right": 420,
+         "bottom": 520
+        }
+       },
+       {
+        "rem": "impulse: runs once, seeds the system."
+       },
+       {
+        "impulse": {
+         "duration": 1000000,
+         "start": 0,
+         "commands": [
+          {
+           "createParticles": {
+            "id": "game",
+            "variables": [
+             "px",
+             "py",
+             "vx",
+             "vy",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "initialValues": [
+             "210.0",
+             "400.0",
+             "3.200",
+             "-3.200",
+             "1",
+             "1",
+             "1",
+             "1",
+             "1",
+             "1",
+             "1",
+             "1",
+             "1",
+             "1",
+             "1",
+             "1",
+             "1",
+             "1",
+             "1"
+            ],
+            "count": 1
+           }
+          }
+         ]
+        }
+       },
+       {
+        "impulseProcess": {
+         "commands": [
+          {
+           "paint": {
+            "ops": [
+             {
+              "color": "#FF3F6880"
+             },
+             {
+              "style": "stroke"
+             },
+             {
+              "width": 2.0
+             }
+            ]
+           }
+          },
+          {
+           "drawRect": {
+            "left": 14.0,
+            "top": 14.0,
+            "right": 406.0,
+            "bottom": 506.0
+           }
+          },
+          {
+           "rem": "a brick's alpha is its flag: 1 while it stands, 0 once hit."
+          },
+          {
+           "particlesLoop": {
+            "system": "@game",
+            "equations": [
+             "px + vx",
+             "py + vy",
+             "vx",
+             "vy",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b0"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 17.0,
+               "top": 90.0,
+               "right": 89.4,
+               "bottom": 116.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b1"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 95.4,
+               "top": 90.0,
+               "right": 167.8,
+               "bottom": 116.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b2"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 173.8,
+               "top": 90.0,
+               "right": 246.20000000000002,
+               "bottom": 116.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b3"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 252.20000000000002,
+               "top": 90.0,
+               "right": 324.6,
+               "bottom": 116.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b4"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 330.6,
+               "top": 90.0,
+               "right": 403.0,
+               "bottom": 116.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b5"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 17.0,
+               "top": 119.0,
+               "right": 89.4,
+               "bottom": 145.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b6"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 95.4,
+               "top": 119.0,
+               "right": 167.8,
+               "bottom": 145.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b7"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 173.8,
+               "top": 119.0,
+               "right": 246.20000000000002,
+               "bottom": 145.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b8"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 252.20000000000002,
+               "top": 119.0,
+               "right": 324.6,
+               "bottom": 145.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b9"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 330.6,
+               "top": 119.0,
+               "right": 403.0,
+               "bottom": 145.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b10"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 17.0,
+               "top": 148.0,
+               "right": 89.4,
+               "bottom": 174.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b11"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 95.4,
+               "top": 148.0,
+               "right": 167.8,
+               "bottom": 174.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b12"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 173.8,
+               "top": 148.0,
+               "right": 246.20000000000002,
+               "bottom": 174.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b13"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 252.20000000000002,
+               "top": 148.0,
+               "right": 324.6,
+               "bottom": 174.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FF59C9E8"
+                },
+                {
+                 "style": "fill"
+                },
+                {
+                 "alpha": "b14"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 330.6,
+               "top": 148.0,
+               "right": 403.0,
+               "bottom": 174.0
+              }
+             },
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFE9A8"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawCircle": {
+               "cx": "px",
+               "cy": "py",
+               "radius": 7.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(21.00, px) * step(0, vx)",
+            "then1": [
+             "21.00",
+             "py",
+             "abs(vx)",
+             "vy",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": []
+           }
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(px, 399.00) * step(vx, 0)",
+            "then1": [
+             "399.00",
+             "py",
+             "0 - abs(vx)",
+             "vy",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": []
+           }
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(21.00, py) * step(0, vy)",
+            "then1": [
+             "px",
+             "21.00",
+             "vx",
+             "abs(vy)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": []
+           }
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "step(py, 499.00) * step(vy, 0)",
+            "then1": [
+             "px",
+             "499.00",
+             "vx",
+             "0 - abs(vy)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": []
+           }
+          },
+          {
+           "rem": "brick 0: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b0 * step(px, 10.0) * step(96.4, px) * step(py, 83.0) * step(123.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 103.0 - py)",
+             "0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 17.0,
+               "top": 90.0,
+               "right": 89.4,
+               "bottom": 116.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 1: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b1 * step(px, 88.4) * step(174.8, px) * step(py, 83.0) * step(123.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 103.0 - py)",
+             "b0",
+             "0",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 95.4,
+               "top": 90.0,
+               "right": 167.8,
+               "bottom": 116.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 2: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b2 * step(px, 166.8) * step(253.2, px) * step(py, 83.0) * step(123.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 103.0 - py)",
+             "b0",
+             "b1",
+             "0",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 173.8,
+               "top": 90.0,
+               "right": 246.20000000000002,
+               "bottom": 116.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 3: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b3 * step(px, 245.2) * step(331.6, px) * step(py, 83.0) * step(123.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 103.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "0",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 252.20000000000002,
+               "top": 90.0,
+               "right": 324.6,
+               "bottom": 116.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 4: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b4 * step(px, 323.6) * step(410.0, px) * step(py, 83.0) * step(123.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 103.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "0",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 330.6,
+               "top": 90.0,
+               "right": 403.0,
+               "bottom": 116.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 5: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b5 * step(px, 10.0) * step(96.4, px) * step(py, 112.0) * step(152.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 132.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "0",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 17.0,
+               "top": 119.0,
+               "right": 89.4,
+               "bottom": 145.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 6: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b6 * step(px, 88.4) * step(174.8, px) * step(py, 112.0) * step(152.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 132.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "0",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 95.4,
+               "top": 119.0,
+               "right": 167.8,
+               "bottom": 145.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 7: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b7 * step(px, 166.8) * step(253.2, px) * step(py, 112.0) * step(152.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 132.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "0",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 173.8,
+               "top": 119.0,
+               "right": 246.20000000000002,
+               "bottom": 145.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 8: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b8 * step(px, 245.2) * step(331.6, px) * step(py, 112.0) * step(152.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 132.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "0",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 252.20000000000002,
+               "top": 119.0,
+               "right": 324.6,
+               "bottom": 145.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 9: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b9 * step(px, 323.6) * step(410.0, px) * step(py, 112.0) * step(152.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 132.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "0",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 330.6,
+               "top": 119.0,
+               "right": 403.0,
+               "bottom": 145.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 10: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b10 * step(px, 10.0) * step(96.4, px) * step(py, 141.0) * step(181.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 161.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "0",
+             "b11",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 17.0,
+               "top": 148.0,
+               "right": 89.4,
+               "bottom": 174.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 11: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b11 * step(px, 88.4) * step(174.8, px) * step(py, 141.0) * step(181.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 161.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "0",
+             "b12",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 95.4,
+               "top": 148.0,
+               "right": 167.8,
+               "bottom": 174.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 12: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b12 * step(px, 166.8) * step(253.2, px) * step(py, 141.0) * step(181.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 161.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "0",
+             "b13",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 173.8,
+               "top": 148.0,
+               "right": 246.20000000000002,
+               "bottom": 174.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 13: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b13 * step(px, 245.2) * step(331.6, px) * step(py, 141.0) * step(181.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 161.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "0",
+             "b14"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 252.20000000000002,
+               "top": 148.0,
+               "right": 324.6,
+               "bottom": 174.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "brick 14: hit flips vy and clears its flag"
+          },
+          {
+           "particlesComparison": {
+            "systemId": "@game",
+            "flags": 0,
+            "min": -1,
+            "max": -1,
+            "condition": "b14 * step(px, 323.6) * step(410.0, px) * step(py, 141.0) * step(181.0, py)",
+            "then1": [
+             "px",
+             "py",
+             "vx",
+             "ifElse(abs(vy), 0 - abs(vy), 161.0 - py)",
+             "b0",
+             "b1",
+             "b2",
+             "b3",
+             "b4",
+             "b5",
+             "b6",
+             "b7",
+             "b8",
+             "b9",
+             "b10",
+             "b11",
+             "b12",
+             "b13",
+             "0"
+            ],
+            "commands": [
+             {
+              "paint": {
+               "ops": [
+                {
+                 "color": "#FFFFFFFF"
+                },
+                {
+                 "style": "fill"
+                }
+               ]
+              }
+             },
+             {
+              "drawRect": {
+               "left": 330.6,
+               "top": 148.0,
+               "right": 403.0,
+               "bottom": 174.0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "rem": "wakeIn: ask the player for another frame. Without this or a clock-reading expression the document draws once and stops."
+          },
+          {
+           "wakeIn": {
+            "seconds": 0.016
+           }
+          }
+         ]
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF42647D"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 11.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "BRICK OUT  \u00b7  15 bricks, one flag each, carried on the ball  \u00b7  driven by wakeIn",
+         "x": 14,
+         "y": 516,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

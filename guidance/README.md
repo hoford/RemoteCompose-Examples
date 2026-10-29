@@ -85,20 +85,37 @@ the conditional and assign inside it.
 
 ---
 
-## Particles, actions, and the rest
+## Particles
+
+**[particles.md](particles.md)** — the full treatment, with two worked demos.
+
+Three operations, and together they are the only way a document holds state that changes
+over time: `createParticles` defines the set, `particlesLoop` advances and draws it each
+frame, `particlesComparison` tests each particle and rewrites it. `impulse` runs once and
+is where the system is created; `impulseProcess` runs for the duration and is where the
+rest lives.
+
+Four things bite, and all four are silent:
+
+- **Equations apply sequentially, not simultaneously** — equation *j* sees variables
+  *0..j-1* already updated. The declaration order of `variables` is part of the physics.
+- **Nothing repaints unless something asks.** Either read `continuousSec()` or put
+  `wakeIn` in `impulseProcess`. Without one the document draws frame one and stops.
+- **The comparison cannot compare two particles from JSON.** The pairwise form exists in
+  the engine but needs expression markers the JSON layer has no spelling for.
+- **32 RPN tokens per expression**, which is what decides how a physics step gets written.
+
+Also worth knowing: `arrayGet` in a particle's initial values builds and runs on a desktop
+player and fails to load on a device — initial values are more restricted than ordinary
+expressions.
+
+## Actions and the rest
 
 Not yet documented here to the standard of the sections above, and said plainly rather than
-guessed at. What is known:
-
-- `createParticles` and `particlesLoop` are the entry points.
-- **`arrayGet` in a particle's initial values builds and runs on a desktop player and fails
-  to load on a device.** Initial values are more restricted than ordinary expressions.
-- Click actions (`onClick`, `clickable`, `runAction`) depend on what the host supplies;
-  several are in the schema with no example anywhere in the corpus.
-
-For these, `catalog/by-command.json` plus a working document is still the fastest route.
-`ops.json` lists 23 schema commands with no example at all, which is the honest shape of the
-gap — among them `drawBitmap`, `playSound` and `runAction`.
+guessed at. Click actions (`onClick`, `clickable`, `runAction`) depend on what the host
+supplies, and several are in the schema with no example anywhere in the corpus.
+`ops.json` lists 23 such commands, which is the honest shape of the gap — among them
+`drawBitmap`, `playSound` and `runAction`.
 
 ---
 
@@ -110,5 +127,7 @@ rather than only looked at.
 
 - `recipes/op-swatches/` — one minimal, self-checking document per expression function that
   had no example. The method for verifying an operator against a player.
+- `recipes/particles/` — pinball and breakout, plus a simulator that replays a particle
+  document frame by frame, because a single-frame renderer cannot check any of it.
 - `recipes/skeleton-watch/` — a mechanical watch that keeps real time, with three checkers
   that read the shipped documents rather than the code that wrote them.

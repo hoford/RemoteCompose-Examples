@@ -1,0 +1,17 @@
+{
+  "id": "particles/breakout",
+  "title": "Brick out \u2014 a ball, four walls, fifteen bricks",
+  "description": "A breakout game drawn with one particle: a ball bouncing off four walls and fifteen bricks, each brick going out as it is struck. The bricks' state rides on the ball as one flag each, because the comparison operator can only test a particle against values constant for the frame. Repaints are driven by wakeIn. #particles #physics #game",
+  "source": "rcjson",
+  "authoring": [
+    "json"
+  ],
+  "tags": [
+    "game",
+    "particles"
+  ],
+  "sha256": "48ced47e4693dc56cf9025925cedb04374ed2e62ae92d38001a351f4e11985b2",
+  "addedAt": "2026-10-29T03:26:34+00:00",
+  "provenance": "recipes/particles",
+  "descriptionSource": "curated"
+}
