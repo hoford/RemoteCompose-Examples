@@ -1,0 +1,46 @@
+{
+  "id": "op-swatches/ceil",
+  "sha256": "ab6acd2868eca643c11d46a81d68e667f540f7a9b82261c9b39aa9228b023209",
+  "bytes": 2226,
+  "ops": 73,
+  "distinctOps": 19,
+  "width": 440,
+  "height": 254,
+  "histogram": {
+    "HEADER": 1,
+    "LAYOUT_ROOT": 1,
+    "LAYOUT_BOX": 1,
+    "MODIFIER_WIDTH": 2,
+    "MODIFIER_HEIGHT": 2,
+    "LAYOUT_CONTENT": 2,
+    "LAYOUT_CANVAS": 1,
+    "LAYOUT_CANVAS_CONTENT": 1,
+    "PAINT_VALUES": 17,
+    "DRAW_RECT": 2,
+    "REM": 1,
+    "DATA_TEXT": 11,
+    "DRAW_TEXT_ANCHOR": 12,
+    "DATA_PATH": 2,
+    "DRAW_PATH": 3,
+    "PATH_EXPRESSION": 1,
+    "ANIMATED_FLOAT": 6,
+    "TEXT_FROM_FLOAT": 1,
+    "CONTAINER_END": 6
+  },
+  "apis": [
+    "drawPath",
+    "drawRect",
+    "expressions",
+    "layout",
+    "paint",
+    "text"
+  ],
+  "flags": [
+    "animated",
+    "expressions"
+  ],
+  "decoded": true,
+  "hasJson": true,
+  "jsonReproduces": "yes",
+  "src": []
+}

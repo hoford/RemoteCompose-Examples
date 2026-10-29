@@ -1,0 +1,18 @@
+{
+  "id": "op-swatches/ceil",
+  "title": "ceil(x) \u2014 a swatch that checks itself",
+  "description": "A minimal, self-checking example of the ceil(x) expression function. Round UP, towards +infinity: ceil(-2.3) is -2, not -3. Checked on both signs, because only the negative one tells them apart. It computes the same number twice \u2014 once with the function and once from first principles \u2014 and draws a green marker at the difference against a magenta tick, so the two coincide only if the player agrees with the signature. #swatch #expressions #test",
+  "source": "rcjson",
+  "authoring": [
+    "json"
+  ],
+  "tags": [
+    "expressions",
+    "swatch",
+    "test"
+  ],
+  "sha256": "ab6acd2868eca643c11d46a81d68e667f540f7a9b82261c9b39aa9228b023209",
+  "addedAt": "2026-10-29T02:27:50+00:00",
+  "provenance": "recipes/op-swatches",
+  "descriptionSource": "curated"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "op-swatches/smooth-step",
+  "sha256": "e7266929243c2254c946033f8e35877d081f361056bb9862b1d55e436e7b60a8",
+  "bytes": 2962,
+  "ops": 83,
+  "distinctOps": 19,
+  "width": 440,
+  "height": 293,
+  "histogram": {
+    "HEADER": 1,
+    "LAYOUT_ROOT": 1,
+    "LAYOUT_BOX": 1,
+    "MODIFIER_WIDTH": 2,
+    "MODIFIER_HEIGHT": 2,
+    "LAYOUT_CONTENT": 2,
+    "LAYOUT_CANVAS": 1,
+    "LAYOUT_CANVAS_CONTENT": 1,
+    "PAINT_VALUES": 20,
+    "DRAW_RECT": 2,
+    "REM": 1,
+    "DATA_TEXT": 14,
+    "DRAW_TEXT_ANCHOR": 15,
+    "DATA_PATH": 2,
+    "DRAW_PATH": 3,
+    "ANIMATED_FLOAT": 7,
+    "PATH_EXPRESSION": 1,
+    "TEXT_FROM_FLOAT": 1,
+    "CONTAINER_END": 6
+  },
+  "apis": [
+    "drawPath",
+    "drawRect",
+    "expressions",
+    "layout",
+    "paint",
+    "text"
+  ],
+  "flags": [
+    "animated",
+    "expressions"
+  ],
+  "decoded": true,
+  "hasJson": true,
+  "jsonReproduces": "yes",
+  "src": []
+}

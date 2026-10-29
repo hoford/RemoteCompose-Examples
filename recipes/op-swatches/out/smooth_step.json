@@ -1,0 +1,556 @@
+{
+ "header": {
+  "width": 440,
+  "height": 293,
+  "apiLevel": 7,
+  "profiles": 512,
+  "contentDescription": "A minimal, self-checking example of the smooth_step(value, max, min) expression function. An eased 0..1 ramp. THE ARGUMENT ORDER IS BACKWARDS from every other smoothstep: GLSL, HLSL and WGSL all take smoothstep(edge0, edge1, x) with the low edge first and the value last. This one takes the value FIRST and then the HIGH edge before the LOW one. It prints what the player computed next to what the answer should be, so the two can simply be read against each other. #swatch #expressions"
+ },
+ "root": [
+  {
+   "box": {
+    "modifiers": [
+     "fillMaxSize"
+    ],
+    "children": [
+     {
+      "type": "canvas",
+      "modifiers": [
+       "fillMaxSize"
+      ],
+      "commands": [
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF0B0E14"
+          },
+          {
+           "style": "fill"
+          }
+         ]
+        }
+       },
+       {
+        "drawRect": {
+         "left": 0,
+         "top": 0,
+         "right": 440,
+         "bottom": 293
+        }
+       },
+       {
+        "rem": "smooth_step(value, max, min) -- An eased 0..1 ramp. THE ARGUMENT ORDER IS BACKWARDS from every other smoothstep: GLSL, HLSL and WGSL all take smoothstep(edge0, edge1, x) with the low edge first and the value last. This one takes the value FIRST and then the HIGH edge before the LOW one."
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 16.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "smooth_step(value, max, min)",
+         "x": 16,
+         "y": 26,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "An eased 0..1 ramp. THE ARGUMENT ORDER IS BACKWARDS from every other",
+         "x": 16,
+         "y": 46,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "smoothstep: GLSL, HLSL and WGSL all take smoothstep(edge0, edge1, x) with",
+         "x": 16,
+         "y": 59,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "the low edge first and the value last. This one takes the value FIRST and",
+         "x": 16,
+         "y": 72,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "then the HIGH edge before the LOW one.",
+         "x": 16,
+         "y": 85,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 9.5
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "smooth_step(x, 1, 0) for x in 0..1",
+         "x": 16,
+         "y": 104,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.0
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "M 16 172 L 424 172"
+        }
+       },
+       {
+        "variable": {
+         "name": "v",
+         "value": "(25 - 10) / (40 - 10)",
+         "commit": true
+        }
+       },
+       {
+        "pathExpression": {
+         "id": "curve",
+         "expressionX": "16 + 408.0 * a[0]",
+         "expressionY": "172.0000 + -64.000000 * (smooth_step(a[0], 1, 0))",
+         "start": 0,
+         "end": 1,
+         "count": 260,
+         "flags": 4
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.5
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "curve"
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "The curve is the familiar S, smooth_step(x, 1, 0) over 0..1. The numbers",
+         "x": 16,
+         "y": 192,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "below use edges 40 and 10 instead, because with edges 1 and 0 you cannot",
+         "x": 16,
+         "y": 205,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "tell the order is odd \u2014 swap those two and this reads 0 instead of 0.5.",
+         "x": 16,
+         "y": 218,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "variable": {
+         "name": "gotText",
+         "value": {
+          "type": "textFromFloat",
+          "value": "smooth_step(25, 40, 10)",
+          "whole": 1,
+          "decimal": 5
+         }
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "want",
+         "x": 16,
+         "y": 243,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 15.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "0.50000",
+         "x": 62,
+         "y": 243,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "got",
+         "x": 180,
+         "y": 243,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF7FE8A8"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 15.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "@gotText",
+         "x": 214,
+         "y": 243,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "smooth_step(25, 40, 10)",
+         "x": 424,
+         "y": 243,
+         "panX": 1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "variable": {
+         "name": "got",
+         "value": "smooth_step(25, 40, 10)",
+         "commit": true
+        }
+       },
+       {
+        "variable": {
+         "name": "want",
+         "value": "v * v * (3 - 2 * v)",
+         "commit": true
+        }
+       },
+       {
+        "variable": {
+         "name": "mark",
+         "value": "220.0000 + 1056.000000 * (got - want)",
+         "commit": true
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFFF00FF"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.4
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "M 220.0 261 L 220.0 283"
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF00FF00"
+          },
+          {
+           "style": "fill"
+          }
+         ]
+        }
+       },
+       {
+        "drawRect": {
+         "left": "mark - 3",
+         "top": 268.0,
+         "right": "mark + 3",
+         "bottom": 276.0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 9.5
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "dot on the line = the player agrees with the signature",
+         "x": 16,
+         "y": 272,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

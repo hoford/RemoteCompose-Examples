@@ -1,0 +1,18 @@
+{
+  "id": "op-swatches/asin",
+  "title": "asin(x) \u2014 a swatch that checks itself",
+  "description": "A minimal, self-checking example of the asin(x) expression function. Arc sine, radians. Verified by identity: sin(asin(x)) is x. It computes the same number twice \u2014 once with the function and once from first principles \u2014 and draws a green marker at the difference against a magenta tick, so the two coincide only if the player agrees with the signature. #swatch #expressions #test",
+  "source": "rcjson",
+  "authoring": [
+    "json"
+  ],
+  "tags": [
+    "expressions",
+    "swatch",
+    "test"
+  ],
+  "sha256": "ba3b5561f37bf684462f993a8d480f58e6df1d8280f02874190a684a898cde92",
+  "addedAt": "2026-10-29T02:27:50+00:00",
+  "provenance": "recipes/op-swatches",
+  "descriptionSource": "curated"
+}

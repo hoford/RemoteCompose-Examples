@@ -1,0 +1,18 @@
+{
+  "id": "op-swatches/mad",
+  "title": "mad(a, b, c) \u2014 a swatch that checks itself",
+  "description": "A minimal, self-checking example of the mad(a, b, c) expression function. a * b + c in one operation. Worth knowing because the expression budget is counted in RPN tokens, and this spends one where a*b+c spends two. It computes the same number twice \u2014 once with the function and once from first principles \u2014 and draws a green marker at the difference against a magenta tick, so the two coincide only if the player agrees with the signature. #swatch #expressions #test",
+  "source": "rcjson",
+  "authoring": [
+    "json"
+  ],
+  "tags": [
+    "expressions",
+    "swatch",
+    "test"
+  ],
+  "sha256": "2d1da62b6f1e47f28640209df99a91eae7472c7401f59cd5f9d218d90d2eec6d",
+  "addedAt": "2026-10-29T02:27:50+00:00",
+  "provenance": "recipes/op-swatches",
+  "descriptionSource": "curated"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "op-swatches/lerp",
+  "title": "lerp(a, b, t) \u2014 a swatch that checks itself",
+  "description": "A minimal, self-checking example of the lerp(a, b, t) expression function. a + (b - a) * t. T IS LAST. Same shape as ifElse: the argument that chooses is the one at the end. It computes the same number twice \u2014 once with the function and once from first principles \u2014 and draws a green marker at the difference against a magenta tick, so the two coincide only if the player agrees with the signature. #swatch #expressions #test",
+  "source": "rcjson",
+  "authoring": [
+    "json"
+  ],
+  "tags": [
+    "expressions",
+    "swatch",
+    "test"
+  ],
+  "sha256": "7a2a7a2e9565ed88addfdfa7a9fa957c575bac29a0462b4e1ecd02cdd69e8306",
+  "addedAt": "2026-10-29T02:27:50+00:00",
+  "provenance": "recipes/op-swatches",
+  "descriptionSource": "curated"
+}

@@ -1005,8 +1005,12 @@ def write_ops_index() -> None:
                "examples": u.get("examples", [])[:3]}
         if name in traps:
             rec["trap"] = traps[name]
-        if note.get("fails"):
-            rec["fails"] = note["fails"]
+        # "no example" and "cannot be written" are different answers, and an index that
+        # gives them the same shape sends an agent hunting for a document that does not
+        # and will not exist.
+        for k in ("blocked", "alias"):
+            if note.get(k):
+                rec[k] = note[k]
         ops[name] = rec
     # Commands carry a use count and nothing else. Tier one has to stay small enough to
     # keep loaded while deciding what to use, and six hundred names times three example ids
@@ -1046,7 +1050,8 @@ def write_ops_index() -> None:
            "expressions": ops,
            "commands": cmds}
     (CATALOG / "ops.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
-    noex = [k for k, v in ops.items() if not v["examples"]]
+    noex = [k for k, v in ops.items()
+            if not v["examples"] and not v.get("blocked") and not v.get("alias")]
     print(f"  ops.json: {len(ops)} expression functions, {len(cmds)} commands, "
           f"{len(unlisted)} unlisted keys")
     if noex:

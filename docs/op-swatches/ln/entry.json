@@ -1,0 +1,18 @@
+{
+  "id": "op-swatches/ln",
+  "title": "ln(x) \u2014 a swatch that checks itself",
+  "description": "A minimal, self-checking example of the ln(x) expression function. NATURAL logarithm. log() is base 10, which is the easy one to reach for by mistake. Verified by identity: exp(ln(x)) is x. It computes the same number twice \u2014 once with the function and once from first principles \u2014 and draws a green marker at the difference against a magenta tick, so the two coincide only if the player agrees with the signature. #swatch #expressions #test",
+  "source": "rcjson",
+  "authoring": [
+    "json"
+  ],
+  "tags": [
+    "expressions",
+    "swatch",
+    "test"
+  ],
+  "sha256": "4efab98d888fa27875643f27351fb8451fb083b16970bd167c227717e2e76210",
+  "addedAt": "2026-10-29T02:27:50+00:00",
+  "provenance": "recipes/op-swatches",
+  "descriptionSource": "curated"
+}

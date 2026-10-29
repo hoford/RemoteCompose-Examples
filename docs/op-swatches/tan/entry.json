@@ -1,0 +1,18 @@
+{
+  "id": "op-swatches/tan",
+  "title": "tan(radians) \u2014 a swatch that checks itself",
+  "description": "A minimal, self-checking example of the tan(radians) expression function. Radians, not degrees. Verified against sin/cos, which the corpus uses everywhere. It computes the same number twice \u2014 once with the function and once from first principles \u2014 and draws a green marker at the difference against a magenta tick, so the two coincide only if the player agrees with the signature. #swatch #expressions #test",
+  "source": "rcjson",
+  "authoring": [
+    "json"
+  ],
+  "tags": [
+    "expressions",
+    "swatch",
+    "test"
+  ],
+  "sha256": "b68f01dda77c4a53ed76e36b8eb4202f6d50461f8a2488aa8c2ecced34b71b0d",
+  "addedAt": "2026-10-29T02:27:50+00:00",
+  "provenance": "recipes/op-swatches",
+  "descriptionSource": "curated"
+}

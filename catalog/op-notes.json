@@ -1,6 +1,6 @@
 {
  "generatedFrom": "argument order read from the player's expression evaluator; glosses written by hand",
- "note": "CURATED. ops.json merges this with corpus usage and the schema's traps. Argument ORDER is the load-bearing part: three of the four documented traps are functions whose arguments are not in the order the name implies.",
+ "note": "CURATED. ops.json merges this with corpus usage and the schema's traps. Argument ORDER is the load-bearing part: three of the four documented traps are functions whose arguments are not in the order the name implies. `blocked` marks a function that CANNOT be written through this converter, which is a different answer from having no example yet: one sends you looking for a document, the other tells you to stop looking.",
  "functions": {
   "abs": {
    "signature": "abs(x)",
@@ -13,7 +13,8 @@
   },
   "anim": {
    "signature": "anim(...)",
-   "gloss": "Animation driver; see the examples before using it."
+   "gloss": "Animation driver; see the examples before using it.",
+   "blocked": "Not written as a call. The author writes {\"value\": expr, \"anim\": seconds} and the converter emits the opcode."
   },
   "arrayGet": {
    "signature": "arrayGet(array, index)",
@@ -146,11 +147,13 @@
   },
   "seed": {
    "signature": "seed(n)",
-   "gloss": "Pin the random sequence."
+   "gloss": "Pin the random sequence.",
+   "blocked": "No opcode in this converter: cannot be written from JSON at all."
   },
   "seed_2arg": {
    "signature": "seed_2arg(a, b)",
-   "gloss": "Two-argument seed."
+   "gloss": "Two-argument seed.",
+   "blocked": "No opcode in this converter: cannot be written from JSON at all."
   },
   "sign": {
    "signature": "sign(x)",
@@ -169,11 +172,13 @@
   },
   "spline": {
    "signature": "spline(...)",
-   "gloss": "Spline through control values."
+   "gloss": "Spline through an array. The same opcode as arraySpline \u2014 one name, two spellings, so look there for an example.",
+   "alias": "arraySpline"
   },
   "splineLoop": {
    "signature": "splineLoop(...)",
-   "gloss": "Spline that wraps around."
+   "gloss": "Spline that wraps around.",
+   "blocked": "Needs a float array, and a float array needs dynamicFloatArray, which this converter does not implement. addDataList is not the way in \u2014 it builds a list of TEXT ids for textLookup."
   },
   "sqrt": {
    "signature": "sqrt(x)",

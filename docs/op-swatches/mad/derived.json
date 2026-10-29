@@ -1,0 +1,46 @@
+{
+  "id": "op-swatches/mad",
+  "sha256": "2d1da62b6f1e47f28640209df99a91eae7472c7401f59cd5f9d218d90d2eec6d",
+  "bytes": 2319,
+  "ops": 76,
+  "distinctOps": 19,
+  "width": 440,
+  "height": 267,
+  "histogram": {
+    "HEADER": 1,
+    "LAYOUT_ROOT": 1,
+    "LAYOUT_BOX": 1,
+    "MODIFIER_WIDTH": 2,
+    "MODIFIER_HEIGHT": 2,
+    "LAYOUT_CONTENT": 2,
+    "LAYOUT_CANVAS": 1,
+    "LAYOUT_CANVAS_CONTENT": 1,
+    "PAINT_VALUES": 18,
+    "DRAW_RECT": 2,
+    "REM": 1,
+    "DATA_TEXT": 12,
+    "DRAW_TEXT_ANCHOR": 13,
+    "DATA_PATH": 2,
+    "DRAW_PATH": 3,
+    "PATH_EXPRESSION": 1,
+    "ANIMATED_FLOAT": 6,
+    "TEXT_FROM_FLOAT": 1,
+    "CONTAINER_END": 6
+  },
+  "apis": [
+    "drawPath",
+    "drawRect",
+    "expressions",
+    "layout",
+    "paint",
+    "text"
+  ],
+  "flags": [
+    "animated",
+    "expressions"
+  ],
+  "decoded": true,
+  "hasJson": true,
+  "jsonReproduces": "yes",
+  "src": []
+}

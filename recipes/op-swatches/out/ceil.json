@@ -1,0 +1,474 @@
+{
+ "header": {
+  "width": 440,
+  "height": 254,
+  "apiLevel": 7,
+  "profiles": 512,
+  "contentDescription": "A minimal, self-checking example of the ceil(x) expression function. Rounds UP, towards positive infinity, so ceil(-2.3) is -2 and not -3. The negative case is the only one that tells rounding-up from rounding-away. It prints what the player computed next to what the answer should be, so the two can simply be read against each other. #swatch #expressions"
+ },
+ "root": [
+  {
+   "box": {
+    "modifiers": [
+     "fillMaxSize"
+    ],
+    "children": [
+     {
+      "type": "canvas",
+      "modifiers": [
+       "fillMaxSize"
+      ],
+      "commands": [
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF0B0E14"
+          },
+          {
+           "style": "fill"
+          }
+         ]
+        }
+       },
+       {
+        "drawRect": {
+         "left": 0,
+         "top": 0,
+         "right": 440,
+         "bottom": 254
+        }
+       },
+       {
+        "rem": "ceil(x) -- Rounds UP, towards positive infinity, so ceil(-2.3) is -2 and not -3. The negative case is the only one that tells rounding-up from rounding-away."
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 16.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "ceil(x)",
+         "x": 16,
+         "y": 26,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "Rounds UP, towards positive infinity, so ceil(-2.3) is -2 and not -3. The",
+         "x": 16,
+         "y": 46,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "negative case is the only one that tells rounding-up from rounding-away.",
+         "x": 16,
+         "y": 59,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 9.5
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "ceil(x) for x in -2..2",
+         "x": 16,
+         "y": 78,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.0
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "M 16 146 L 424 146"
+        }
+       },
+       {
+        "pathExpression": {
+         "id": "curve",
+         "expressionX": "16 + 408.0 * a[0]",
+         "expressionY": "146.0000 + -16.000000 * (ceil(a[0] * 4 - 2))",
+         "start": 0,
+         "end": 1,
+         "count": 260,
+         "flags": 4
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.5
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "curve"
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "The staircase steps up at each whole number. The numbers are ceil(2.3) +",
+         "x": 16,
+         "y": 166,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "ceil(-2.3) and 3 + (-2).",
+         "x": 16,
+         "y": 179,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "variable": {
+         "name": "gotText",
+         "value": {
+          "type": "textFromFloat",
+          "value": "ceil(2.3) + ceil(-2.3)",
+          "whole": 1,
+          "decimal": 5
+         }
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "want",
+         "x": 16,
+         "y": 204,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 15.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "1.00000",
+         "x": 62,
+         "y": 204,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "got",
+         "x": 180,
+         "y": 204,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF7FE8A8"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 15.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "@gotText",
+         "x": 214,
+         "y": 204,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "ceil(2.3) + ceil(-2.3)",
+         "x": 424,
+         "y": 204,
+         "panX": 1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "variable": {
+         "name": "got",
+         "value": "ceil(2.3) + ceil(-2.3)",
+         "commit": true
+        }
+       },
+       {
+        "variable": {
+         "name": "want",
+         "value": "3 + (0 - 2)",
+         "commit": true
+        }
+       },
+       {
+        "variable": {
+         "name": "mark",
+         "value": "220.0000 + 528.000000 * (got - want)",
+         "commit": true
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFFF00FF"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.4
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "M 220.0 222 L 220.0 244"
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF00FF00"
+          },
+          {
+           "style": "fill"
+          }
+         ]
+        }
+       },
+       {
+        "drawRect": {
+         "left": "mark - 3",
+         "top": 229.0,
+         "right": "mark + 3",
+         "bottom": 237.0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 9.5
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "dot on the line = the player agrees with the signature",
+         "x": 16,
+         "y": 233,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

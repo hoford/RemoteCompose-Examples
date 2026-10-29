@@ -1,0 +1,499 @@
+{
+ "header": {
+  "width": 440,
+  "height": 267,
+  "apiLevel": 7,
+  "profiles": 512,
+  "contentDescription": "A minimal, self-checking example of the mad(a, b, c) expression function. a*b + c in one operation. Worth reaching for because the expression budget is counted in RPN tokens and this spends one where a*b+c spends two. It prints what the player computed next to what the answer should be, so the two can simply be read against each other. #swatch #expressions"
+ },
+ "root": [
+  {
+   "box": {
+    "modifiers": [
+     "fillMaxSize"
+    ],
+    "children": [
+     {
+      "type": "canvas",
+      "modifiers": [
+       "fillMaxSize"
+      ],
+      "commands": [
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF0B0E14"
+          },
+          {
+           "style": "fill"
+          }
+         ]
+        }
+       },
+       {
+        "drawRect": {
+         "left": 0,
+         "top": 0,
+         "right": 440,
+         "bottom": 267
+        }
+       },
+       {
+        "rem": "mad(a, b, c) -- a*b + c in one operation. Worth reaching for because the expression budget is counted in RPN tokens and this spends one where a*b+c spends two."
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 16.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "mad(a, b, c)",
+         "x": 16,
+         "y": 26,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "a*b + c in one operation. Worth reaching for because the expression budget",
+         "x": 16,
+         "y": 46,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "is counted in RPN tokens and this spends one where a*b+c spends two.",
+         "x": 16,
+         "y": 59,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 9.5
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "mad(x, x, 0) = x squared",
+         "x": 16,
+         "y": 78,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.0
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "M 16 146 L 424 146"
+        }
+       },
+       {
+        "pathExpression": {
+         "id": "curve",
+         "expressionX": "16 + 408.0 * a[0]",
+         "expressionY": "146.0000 + -64.000000 * (mad(a[0], a[0], 0))",
+         "start": 0,
+         "end": 1,
+         "count": 260,
+         "flags": 4
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.5
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "curve"
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "The curve is mad(x, x, 0), which is x squared. The numbers are mad(3, 4,",
+         "x": 16,
+         "y": 166,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "5) and 3*4 + 5. This swatch is what caught the C++ player computing a +",
+         "x": 16,
+         "y": 179,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "b*c.",
+         "x": 16,
+         "y": 192,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "variable": {
+         "name": "gotText",
+         "value": {
+          "type": "textFromFloat",
+          "value": "mad(3, 4, 5)",
+          "whole": 1,
+          "decimal": 5
+         }
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "want",
+         "x": 16,
+         "y": 217,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 15.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "17.00000",
+         "x": 62,
+         "y": 217,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "got",
+         "x": 180,
+         "y": 217,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF7FE8A8"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 15.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "@gotText",
+         "x": 214,
+         "y": 217,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "mad(3, 4, 5)",
+         "x": 424,
+         "y": 217,
+         "panX": 1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "variable": {
+         "name": "got",
+         "value": "mad(3, 4, 5)",
+         "commit": true
+        }
+       },
+       {
+        "variable": {
+         "name": "want",
+         "value": "3 * 4 + 5",
+         "commit": true
+        }
+       },
+       {
+        "variable": {
+         "name": "mark",
+         "value": "220.0000 + 88.000000 * (got - want)",
+         "commit": true
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFFF00FF"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.4
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "M 220.0 235 L 220.0 257"
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF00FF00"
+          },
+          {
+           "style": "fill"
+          }
+         ]
+        }
+       },
+       {
+        "drawRect": {
+         "left": "mark - 3",
+         "top": 242.0,
+         "right": "mark + 3",
+         "bottom": 250.0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 9.5
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "dot on the line = the player agrees with the signature",
+         "x": 16,
+         "y": 246,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

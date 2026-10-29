@@ -1,0 +1,474 @@
+{
+ "header": {
+  "width": 440,
+  "height": 254,
+  "apiLevel": 7,
+  "profiles": 512,
+  "contentDescription": "A minimal, self-checking example of the lerp(a, b, t) expression function. a + (b - a) * t. The blend factor t is the LAST argument, which is the usual order elsewhere but the opposite of clamp in this same system. It prints what the player computed next to what the answer should be, so the two can simply be read against each other. #swatch #expressions"
+ },
+ "root": [
+  {
+   "box": {
+    "modifiers": [
+     "fillMaxSize"
+    ],
+    "children": [
+     {
+      "type": "canvas",
+      "modifiers": [
+       "fillMaxSize"
+      ],
+      "commands": [
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF0B0E14"
+          },
+          {
+           "style": "fill"
+          }
+         ]
+        }
+       },
+       {
+        "drawRect": {
+         "left": 0,
+         "top": 0,
+         "right": 440,
+         "bottom": 254
+        }
+       },
+       {
+        "rem": "lerp(a, b, t) -- a + (b - a) * t. The blend factor t is the LAST argument, which is the usual order elsewhere but the opposite of clamp in this same system."
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 16.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "lerp(a, b, t)",
+         "x": 16,
+         "y": 26,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "a + (b - a) * t. The blend factor t is the LAST argument, which is the",
+         "x": 16,
+         "y": 46,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "usual order elsewhere but the opposite of clamp in this same system.",
+         "x": 16,
+         "y": 59,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 9.5
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "lerp(-1, 1, t) for t in 0..1",
+         "x": 16,
+         "y": 78,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.0
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "M 16 146 L 424 146"
+        }
+       },
+       {
+        "pathExpression": {
+         "id": "curve",
+         "expressionX": "16 + 408.0 * a[0]",
+         "expressionY": "146.0000 + -32.000000 * (lerp(-1, 1, a[0]))",
+         "start": 0,
+         "end": 1,
+         "count": 260,
+         "flags": 4
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.5
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "curve"
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "The line runs from a to b as t goes 0..1. The numbers are lerp(10, 90,",
+         "x": 16,
+         "y": 166,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "0.25) and 10 + (90-10)*0.25.",
+         "x": 16,
+         "y": 179,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "variable": {
+         "name": "gotText",
+         "value": {
+          "type": "textFromFloat",
+          "value": "lerp(10, 90, 0.25)",
+          "whole": 1,
+          "decimal": 5
+         }
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "want",
+         "x": 16,
+         "y": 204,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFCFE4F5"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 15.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "30.00000",
+         "x": 62,
+         "y": 204,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "got",
+         "x": 180,
+         "y": 204,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF7FE8A8"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 15.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "@gotText",
+         "x": 214,
+         "y": 204,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF6E8EA6"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 10.0
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "lerp(10, 90, 0.25)",
+         "x": 424,
+         "y": 204,
+         "panX": 1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       },
+       {
+        "variable": {
+         "name": "got",
+         "value": "lerp(10, 90, 0.25)",
+         "commit": true
+        }
+       },
+       {
+        "variable": {
+         "name": "want",
+         "value": "10 + (90 - 10) * 0.25",
+         "commit": true
+        }
+       },
+       {
+        "variable": {
+         "name": "mark",
+         "value": "220.0000 + 0.588301 * (got - want)",
+         "commit": true
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FFFF00FF"
+          },
+          {
+           "style": "stroke"
+          },
+          {
+           "width": 1.4
+          }
+         ]
+        }
+       },
+       {
+        "drawPath": {
+         "path": "M 220.0 222 L 220.0 244"
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF00FF00"
+          },
+          {
+           "style": "fill"
+          }
+         ]
+        }
+       },
+       {
+        "drawRect": {
+         "left": "mark - 3",
+         "top": 229.0,
+         "right": "mark + 3",
+         "bottom": 237.0
+        }
+       },
+       {
+        "paint": {
+         "ops": [
+          {
+           "color": "#FF2E4456"
+          },
+          {
+           "style": "fill"
+          },
+          {
+           "textSize": 9.5
+          }
+         ]
+        }
+       },
+       {
+        "drawTextAnchored": {
+         "text": "dot on the line = the player agrees with the signature",
+         "x": 16,
+         "y": 233,
+         "panX": -1.0,
+         "panY": 0.0,
+         "flags": 0
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

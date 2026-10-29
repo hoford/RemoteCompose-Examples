@@ -1,0 +1,46 @@
+{
+  "id": "op-swatches/asin",
+  "sha256": "ba3b5561f37bf684462f993a8d480f58e6df1d8280f02874190a684a898cde92",
+  "bytes": 2071,
+  "ops": 70,
+  "distinctOps": 19,
+  "width": 440,
+  "height": 241,
+  "histogram": {
+    "HEADER": 1,
+    "LAYOUT_ROOT": 1,
+    "LAYOUT_BOX": 1,
+    "MODIFIER_WIDTH": 2,
+    "MODIFIER_HEIGHT": 2,
+    "LAYOUT_CONTENT": 2,
+    "LAYOUT_CANVAS": 1,
+    "LAYOUT_CANVAS_CONTENT": 1,
+    "PAINT_VALUES": 16,
+    "DRAW_RECT": 2,
+    "REM": 1,
+    "DATA_TEXT": 10,
+    "DRAW_TEXT_ANCHOR": 11,
+    "DATA_PATH": 2,
+    "DRAW_PATH": 3,
+    "PATH_EXPRESSION": 1,
+    "ANIMATED_FLOAT": 6,
+    "TEXT_FROM_FLOAT": 1,
+    "CONTAINER_END": 6
+  },
+  "apis": [
+    "drawPath",
+    "drawRect",
+    "expressions",
+    "layout",
+    "paint",
+    "text"
+  ],
+  "flags": [
+    "animated",
+    "expressions"
+  ],
+  "decoded": true,
+  "hasJson": true,
+  "jsonReproduces": "yes",
+  "src": []
+}
