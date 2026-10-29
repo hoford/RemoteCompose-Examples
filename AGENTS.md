@@ -21,6 +21,40 @@ To create a new RemoteCompose document:
 Check the interface itself first with `playground.html?agent=1&test=1`. If you cannot run
 scripts in a page, use `node tools/rc.mjs validate` instead — same converter, same verdicts.
 
+## Looking up an operator
+
+Two fetches, never a grep.
+
+`catalog/ops.json` (9 KB) is what exists. Every expression function with its signature,
+a one-line gloss and a use count; every command the schema knows with a use count. Small
+enough to keep loaded while you decide what to use.
+
+**The signatures give argument ORDER, and that is the point.** Three of the four documented
+traps are functions whose arguments are not in the order the name implies — `clamp` takes
+its value LAST, so `clamp(x, 0, 1)` is 0; `ifElse` takes its condition last; `smooth_step`
+takes its value first and then max before min. None of these fail to compile. They render
+the wrong picture quietly. The orders here were read off the player's own stack arithmetic
+rather than from prose, and `arity` is cross-checked against it.
+
+`catalog/by-expression.json` is who uses it. Function → documents, plus the FIELDS it
+appears in, so you can see where an expression is legal before writing one. This is the
+index `by-command.json` cannot provide: an expression is a string inside a field, so no
+amount of key indexing sees `fract`.
+
+```
+ops.json          -> "what exists, and which will bite me"      one fetch, stays loaded
+by-expression.json-> "show me fract in use, in which fields"    one fetch, on demand
+by-command.json   -> same, for JSON commands                    one fetch, on demand
+```
+
+Both are rebuilt by `rcx catalog` from the converter's tables, the schema and the corpus,
+so they cannot drift from the documents they describe. `rcx verify` fails if a function has
+no signature or an index cites a document that is gone.
+
+Known gaps, which the index reports rather than hides: 11 of the 43 expression functions
+and 23 of the 77 commands have no example anywhere in the corpus. `smooth_step` is one of
+them — a documented trap with nothing to copy.
+
 ## Recipes
 
 `recipes/` holds complete, self-contained builds: the generator sources, their checkers,

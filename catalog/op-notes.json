@@ -1,0 +1,199 @@
+{
+ "generatedFrom": "argument order read from the player's expression evaluator; glosses written by hand",
+ "note": "CURATED. ops.json merges this with corpus usage and the schema's traps. Argument ORDER is the load-bearing part: three of the four documented traps are functions whose arguments are not in the order the name implies.",
+ "functions": {
+  "abs": {
+   "signature": "abs(x)",
+   "gloss": "Magnitude, sign discarded.",
+   "arity": 1
+  },
+  "acos": {
+   "signature": "acos(x)",
+   "gloss": "Arc cosine, in radians."
+  },
+  "anim": {
+   "signature": "anim(...)",
+   "gloss": "Animation driver; see the examples before using it."
+  },
+  "arrayGet": {
+   "signature": "arrayGet(array, index)",
+   "gloss": "Element of an array. Array FIRST."
+  },
+  "arrayLength": {
+   "signature": "arrayLength(array)",
+   "gloss": "Number of elements."
+  },
+  "arrayMax": {
+   "signature": "arrayMax(array)",
+   "gloss": "Largest element."
+  },
+  "arrayMin": {
+   "signature": "arrayMin(array)",
+   "gloss": "Smallest element."
+  },
+  "arraySpline": {
+   "signature": "arraySpline(array, t)",
+   "gloss": "Spline through an array, sampled at t."
+  },
+  "arraySum": {
+   "signature": "arraySum(array)",
+   "gloss": "Sum of all elements."
+  },
+  "arraySumSqr": {
+   "signature": "arraySumSqr(array)",
+   "gloss": "Sum of squares."
+  },
+  "arraySumXY": {
+   "signature": "arraySumXY(a, b)",
+   "gloss": "Sum of elementwise products."
+  },
+  "asin": {
+   "signature": "asin(x)",
+   "gloss": "Arc sine, in radians."
+  },
+  "atan": {
+   "signature": "atan(x)",
+   "gloss": "Arc tangent, in radians."
+  },
+  "atan2": {
+   "signature": "atan2(y, x)",
+   "gloss": "Angle of the vector (x, y). Y FIRST, as in most languages."
+  },
+  "ceil": {
+   "signature": "ceil(x)",
+   "gloss": "Round up."
+  },
+  "clamp": {
+   "signature": "clamp(min, max, value)",
+   "gloss": "Confine value to [min, max]. VALUE LAST.",
+   "arity": 3
+  },
+  "cos": {
+   "signature": "cos(radians)",
+   "gloss": "Cosine. Radians, not degrees.",
+   "arity": 1
+  },
+  "exp": {
+   "signature": "exp(x)",
+   "gloss": "e raised to x.",
+   "arity": 1
+  },
+  "floor": {
+   "signature": "floor(x)",
+   "gloss": "Round down. The staircase in any stepped motion.",
+   "arity": 1
+  },
+  "fract": {
+   "signature": "fract(x)",
+   "gloss": "Fractional part, x - floor(x). Position within a repeat."
+  },
+  "hypot": {
+   "signature": "hypot(x, y)",
+   "gloss": "sqrt(x*x + y*y), without overflowing."
+  },
+  "ifElse": {
+   "signature": "ifElse(a, b, c)",
+   "gloss": "CONDITION LAST: b when c > 0, else a.",
+   "arity": 3
+  },
+  "lerp": {
+   "signature": "lerp(a, b, t)",
+   "gloss": "a + (b - a) * t. T LAST.",
+   "arity": 3
+  },
+  "ln": {
+   "signature": "ln(x)",
+   "gloss": "Natural logarithm.",
+   "arity": 1
+  },
+  "log": {
+   "signature": "log(x)",
+   "gloss": "Logarithm base 10. ln() is the natural one.",
+   "arity": 1
+  },
+  "mad": {
+   "signature": "mad(a, b, c)",
+   "gloss": "a * b + c, in one operation and one token less.",
+   "arity": 3
+  },
+  "max": {
+   "signature": "max(a, b)",
+   "gloss": "The larger.",
+   "arity": 2
+  },
+  "min": {
+   "signature": "min(a, b)",
+   "gloss": "The smaller.",
+   "arity": 2
+  },
+  "ping_pong": {
+   "signature": "ping_pong(x, period)",
+   "gloss": "Triangle wave: counts up to period then back down."
+  },
+  "pow": {
+   "signature": "pow(base, exponent)",
+   "gloss": "base raised to exponent.",
+   "arity": 2
+  },
+  "rand": {
+   "signature": "rand()",
+   "gloss": "Random in [0,1). Not pinned by the clock alone."
+  },
+  "round": {
+   "signature": "round(x)",
+   "gloss": "Nearest integer.",
+   "arity": 1
+  },
+  "seed": {
+   "signature": "seed(n)",
+   "gloss": "Pin the random sequence."
+  },
+  "seed_2arg": {
+   "signature": "seed_2arg(a, b)",
+   "gloss": "Two-argument seed."
+  },
+  "sign": {
+   "signature": "sign(x)",
+   "gloss": "-1, 0 or 1.",
+   "arity": 1
+  },
+  "sin": {
+   "signature": "sin(radians)",
+   "gloss": "Sine. Radians, not degrees.",
+   "arity": 1
+  },
+  "smooth_step": {
+   "signature": "smooth_step(value, max, min)",
+   "gloss": "Eased 0..1 ramp. VALUE FIRST, and max BEFORE min. Not clamp's order.",
+   "arity": 3
+  },
+  "spline": {
+   "signature": "spline(...)",
+   "gloss": "Spline through control values."
+  },
+  "splineLoop": {
+   "signature": "splineLoop(...)",
+   "gloss": "Spline that wraps around."
+  },
+  "sqrt": {
+   "signature": "sqrt(x)",
+   "gloss": "Square root.",
+   "arity": 1
+  },
+  "square": {
+   "signature": "square(x)",
+   "gloss": "x * x, in one token.",
+   "arity": 1
+  },
+  "step": {
+   "signature": "step(edge, x)",
+   "gloss": "0 below edge, 1 at or above.",
+   "arity": 2
+  },
+  "tan": {
+   "signature": "tan(radians)",
+   "gloss": "Tangent. Radians, not degrees.",
+   "arity": 1
+  }
+ }
+}

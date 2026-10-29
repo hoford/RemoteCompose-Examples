@@ -723,6 +723,8 @@ def cmd_catalog(args):
 
     write_op_index(records)
     write_command_index()
+    write_expression_index()
+    write_ops_index()
 
     # Facets: tag -> {count, postings}. One file drives the whole filter bar.
     facets: dict[str, dict[str, list[int]]] = {
@@ -911,11 +913,153 @@ def write_command_index() -> None:
     print(f"  by-command.json: {len(out)} JSON keys indexed")
 
 
+def write_expression_index() -> None:
+    """catalog/by-expression.json - expression FUNCTION -> documents that use it.
+
+    by-command.json indexes JSON keys, which is the right vocabulary for commands and
+    completely blind to expressions: an expression is a string living inside a field, so
+    `fract` and `clamp` appear nowhere in it. Before this, "show me how fract is used" had
+    no index at all and meant grepping every doc.json in the corpus.
+
+    Prose fields are skipped. A content description that happens to contain the word
+    "min(" is not a use of min(), and counting it would send a reader to a document that
+    does not demonstrate anything.
+    """
+    import re as _re
+    funcs = set(json.loads((CATALOG / "schema.json").read_text())
+                ["expressions"]["functions"])
+    call = _re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(")
+    idx: dict[str, list[str]] = {}
+    fields: dict[str, dict[str, int]] = {}
+    for jp in sorted(DOCS.glob("*/*/doc.json")):
+        did = f"{jp.parent.parent.name}/{jp.parent.name}"
+        try:
+            doc = json.loads(jp.read_text())
+        except Exception:
+            continue
+        seen: set[str] = set()
+
+        def walk(node, key=""):
+            if isinstance(node, dict):
+                for k, v in node.items():
+                    walk(v, k)
+            elif isinstance(node, list):
+                for v in node:
+                    walk(v, key)
+            elif isinstance(node, str) and key not in PROSE_KEYS:
+                for m in call.finditer(node):
+                    if m.group(1) in funcs:
+                        seen.add(m.group(1))
+                        fields.setdefault(m.group(1), {})
+                        fields[m.group(1)][key] = fields[m.group(1)].get(key, 0) + 1
+
+        walk(doc)
+        for f in seen:
+            idx.setdefault(f, []).append(did)
+    out = {}
+    for k in sorted(funcs):
+        docs = idx.get(k, [])
+        top = sorted(fields.get(k, {}).items(), key=lambda kv: -kv[1])[:4]
+        out[k] = {"n": len(docs), "examples": sorted(docs)[:25],
+                  "fields": [f for f, _ in top]}
+    (CATALOG / "by-expression.json").write_text(
+        json.dumps(out, separators=(",", ":")) + "\n")
+    used = sum(1 for v in out.values() if v["n"])
+    print(f"  by-expression.json: {used}/{len(out)} functions have an example")
+
+
+# Keys whose string values are prose, not expressions.
+PROSE_KEYS = {"contentDescription", "description", "title", "text", "rem", "comment",
+              "label", "caption", "note", "id", "name", "font", "fontFamily", "style",
+              "color", "path", "src", "type"}
+
+
+def write_ops_index() -> None:
+    """catalog/ops.json - the one-fetch index of everything an author can write.
+
+    Two tiers, because an agent's cost is round-trips and resident context. This is tier
+    one: every expression function and every JSON command, one line each, small enough to
+    keep loaded while deciding WHAT to use. The detail of HOW - worked examples, the
+    document that exercises it alone - is a second fetch, through the examples listed here.
+
+    `arity` and `signature` are not folklore. They come from op-notes.json, whose argument
+    ORDER was read off the player's own stack arithmetic: a ternary opcode that does
+    `c = s[sp]` takes its condition LAST however the name reads. Three of the four
+    documented argument-order traps are of exactly that kind, and they are the single most
+    expensive thing to get wrong, because the document still compiles and still renders.
+    """
+    notes = json.loads((CATALOG / "op-notes.json").read_text())["functions"]
+    schema = json.loads((CATALOG / "schema.json").read_text())
+    traps = schema["expressions"]["argumentOrderTraps"]
+    by_expr = json.loads((CATALOG / "by-expression.json").read_text())
+    by_cmd = json.loads((CATALOG / "by-command.json").read_text())
+
+    ops = {}
+    for name in sorted(schema["expressions"]["functions"]):
+        note = notes.get(name, {})
+        u = by_expr.get(name, {})
+        rec = {"kind": "expression",
+               "signature": note.get("signature", name + "(?)"),
+               "gloss": note.get("gloss", ""),
+               "uses": u.get("n", 0),
+               "examples": u.get("examples", [])[:3]}
+        if name in traps:
+            rec["trap"] = traps[name]
+        if note.get("fails"):
+            rec["fails"] = note["fails"]
+        ops[name] = rec
+    # Commands carry a use count and nothing else. Tier one has to stay small enough to
+    # keep loaded while deciding what to use, and six hundred names times three example ids
+    # is most of the file. by-command.json already answers "show me one", in a fetch that
+    # only happens once the choice is made.
+    #
+    # And only the commands the SCHEMA knows. by-command.json indexes every JSON key in
+    # object position, which is right for "who uses this key" and wrong for "what can I
+    # write": it also catches macro names, element ids and single letters. A list of what
+    # exists that contains `a` and `GlimmerButton` is not a list of what exists.
+    # Matched case-insensitively. 43 of the schema's 77 command names are written all
+    # lowercase while the corpus writes them camelCase, so an exact join silently reports
+    # zero uses for whichever half does not match - which reads exactly like "this command
+    # has no example" and is not the same thing at all.
+    known = {c.lower(): c for c in schema["commands"]}
+    seen = {}
+    for name, v in by_cmd.items():
+        k = name.lower()
+        if k in known:
+            seen[k] = seen.get(k, 0) + v["n"]
+    cmds = {known[k]: seen.get(k, 0) for k in sorted(known) if known[k] not in ops}
+    unlisted = sorted(k for k in by_cmd
+                      if k.lower() not in known and k not in ops)
+
+    doc = {"note": ("Tier one: what exists. One line each, so it can stay loaded. "
+                    "Follow `examples` for how to use it. Expression signatures give "
+                    "argument ORDER, which is where documents silently go wrong."),
+           "maxRpnTokens": schema["expressions"]["maxRpnTokens"],
+           "counts": {"expression": len(ops), "command": len(cmds)},
+           "lookup": {"expression": "catalog/by-expression.json",
+                      "command": "catalog/by-command.json"},
+           "unlistedKeys": {"n": len(unlisted),
+                            "note": ("JSON keys the corpus uses that the schema does not "
+                                     "list: macro names, element ids, and anything "
+                                     "undocumented. Searchable in by-command.json."),
+                            "sample": unlisted[:12]},
+           "expressions": ops,
+           "commands": cmds}
+    (CATALOG / "ops.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
+    noex = [k for k, v in ops.items() if not v["examples"]]
+    print(f"  ops.json: {len(ops)} expression functions, {len(cmds)} commands, "
+          f"{len(unlisted)} unlisted keys")
+    if noex:
+        print(f"    {len(noex)} expression functions still have no example: "
+              f"{', '.join(noex)}")
+
+
 # ── Verify ────────────────────────────────────────────────────────────────────
 
 def _checks() -> list[tuple[str, bool, str]]:
     out = []
     ids = set()
+    out += _ops_checks()
     for ep in sorted(DOCS.glob("*/*/entry.json")):
         d = ep.parent
         did = f"{d.parent.name}/{d.name}"
@@ -941,6 +1085,35 @@ def _checks() -> list[tuple[str, bool, str]]:
                     f"jsonl has {n}, disk has {len(ids)}"))
     else:
         out.append(("catalog exists", False, "run `rcx catalog`"))
+    return out
+
+
+def _ops_checks() -> list[tuple[str, bool, str]]:
+    """The operator index has to stay honest, which means two things.
+
+    Every function the schema admits must have a hand-written signature and gloss, or the
+    index quietly answers "what exists" with a shorter list than the truth. And every
+    example it cites must still be in the corpus, because an index that points at a removed
+    document is worse than one that points nowhere: it costs a fetch to find that out.
+    """
+    out = []
+    sp, np_, op = (CATALOG / "schema.json"), (CATALOG / "op-notes.json"), (CATALOG / "ops.json")
+    if not (sp.exists() and np_.exists() and op.exists()):
+        return [("ops index: built", False, "run `rcx catalog`")]
+    funcs = set(json.loads(sp.read_text())["expressions"]["functions"])
+    notes = json.loads(np_.read_text())["functions"]
+    ops = json.loads(op.read_text())
+    missing = sorted(funcs - set(notes))
+    out.append(("ops: every function has a note", not missing,
+                "no signature or gloss for " + ", ".join(missing)))
+    stale = sorted(set(notes) - funcs)
+    out.append(("ops: no notes for functions that do not exist", not stale,
+                "op-notes.json describes " + ", ".join(stale)))
+    have = {f"{d.parent.name}/{d.name}" for d in DOCS.glob("*/*") if d.is_dir()}
+    dangling = sorted({e for v in ops.get("expressions", {}).values()
+                       for e in v.get("examples", [])} - have)
+    out.append(("ops: every cited example exists", not dangling,
+                "ops.json points at " + ", ".join(dangling[:4])))
     return out
 
 
