@@ -310,7 +310,9 @@ def wash(colour, alpha=0x30):
     return "#%02X%s" % (alpha, colour[3:])
 
 
-BG = "#FF070B12"            # the ground: left alone, dimming it only adds contrast
+BG = "#FF000000"            # the ground: pure black, so the case edge disappears into
+                            # an OLED bezel and the 19 occlusion fills that hide one
+                            # wheel behind another match it exactly
 LINE = shade("#FF86D8FF")   # the bright edge
 LINE_DIM = shade("#FF3F7FA8")
 FILL = shade("#141F6FA8")   # barely-there wash, so overlaps brighten
@@ -328,7 +330,7 @@ HAND_SECONDS = "#FF49E89A"      # the seconds hand, green, because it is the one
                                 # moves and the eye should go straight to it
 DIAL = "#FFEAF2FA"              # the ring, the hour markers and the numerals
 DIAL_DIM = "#FF8FA6B8"          # the minute ticks between them
-HALO = "#D0070B12"              # the ground, laid under a hand so its edge reads over
+HALO = "#D0000000"              # the ground, laid under a hand so its edge reads over
                                 # whatever wheel happens to be behind it
 
 
@@ -359,12 +361,30 @@ def frame(w, h, title=None, subtitle=None):
     return cmds
 
 
-def document(w, h, cmds, description):
+def document(w, h, cmds, description, case=None):
+    """The document wrapper: a box holding one canvas, both filling the window.
+
+    `case` fits the movement into a round watch case of that colour. It is done with
+    modifiers on the canvas rather than by drawing a disc, which is what makes the
+    corners *absent* rather than painted: the clip bounds the canvas, so the movement
+    is cut off at the case edge too, and anything outside stays transparent for the
+    host to show through.
+
+    The round shape is a rounded rect whose corner radius is half the shorter side,
+    NOT `{"type": "circle"}`. A circle shape parses and is then silently dropped —
+    `ClipModifier.write` has no branch for it — so a document asking for one is
+    written with no clip at all and looks exactly like this line was never added.
+    Half-side corners reach the same circle through the path that is implemented.
+    """
+    canvas_mods = ["fillMaxSize"]
+    if case is not None:
+        canvas_mods.append({"clip": {"type": "roundedrect", "radius": min(w, h) / 2.0}})
+        canvas_mods.append({"background": case})
     return {
         "header": {"width": w, "height": h, "apiLevel": 7, "profiles": 512,
                    "contentDescription": description},
         "root": [{"box": {"modifiers": ["fillMaxSize"], "children":
-            [{"type": "canvas", "modifiers": ["fillMaxSize"], "commands": cmds}]}}],
+            [{"type": "canvas", "modifiers": canvas_mods, "commands": cmds}]}}],
     }
 
 

@@ -14,6 +14,10 @@ eye. Six questions:
   5. 12:1           — the minute hand passes the hour hand exactly eleven times in twelve
                       hours, which is the thing a wrong motion work gets wrong
   6. set to twelve  — all three hands start at twelve
+  7. the case       — the round black ground is made by clip+background modifiers on
+                      the canvas, is a true circle rather than a squircle, is clipped
+                      before it is filled, and matches the colour the wheels occlude
+                      each other with
 
 Run with --selftest.
 """
@@ -333,7 +337,62 @@ def run(doc, verbose=True):
               "wheels' meshing phases instead of being set" % off)
     say("  set         all three hands start at twelve")
 
+    # 7 ── the case. A round black ground made with modifiers, not drawn. Three ways
+    # this goes wrong and all of them render:
+    #   * `{"type": "circle"}` — parses, then ClipModifier.write has no branch for it
+    #     and the clip is silently dropped. The document is written with NO clip and
+    #     looks exactly as if the line were missing.
+    #   * a corner radius that is not half the side — a squircle, not a circle, and at
+    #     720px a radius of 300 still looks round enough to pass by eye.
+    #   * clip after background — the black is painted square and then the clip trims
+    #     the drawing only, so the corners are filled.
+    canvas = _canvas_of(doc)
+    mods = canvas.get("modifiers", []) if canvas else []
+    names = [next(iter(m)) if isinstance(m, dict) else m for m in mods]
+    ci = names.index("clip") if "clip" in names else -1
+    bi = names.index("background") if "background" in names else -1
+    if check(ci >= 0, "the canvas has no clip, so the case is square") and \
+       check(bi >= 0, "the canvas has no background modifier; the ground is drawn, "
+                      "not a case"):
+        shape = mods[ci]["clip"]
+        side = min(doc["header"]["width"], doc["header"]["height"])
+        stype = str(shape.get("type", "")).lower()
+        check(stype != "circle",
+              "clip asks for {\"type\": \"circle\"}, which the writer drops silently: "
+              "the document is written with no clip at all")
+        r = float(shape.get("radius", -1))
+        check(abs(r - side / 2.0) < 0.5,
+              "clip corner radius %.1f is not half the %d px side, so the case is a "
+              "squircle rather than a circle" % (r, side))
+        check(ci < bi,
+              "background comes before clip, so the black is painted square and only "
+              "the drawing is trimmed; the corners stay filled")
+        bg = mods[bi]["background"]
+        check(str(bg).upper() == PARTS.BG.upper(),
+              "the case is %s but the wheels are occluded with %s, so every wheel that "
+              "hides another shows as a patch against the ground" % (bg, PARTS.BG))
+    say("  case        round black, clipped by modifier, matching the occlusion fills")
+
     return FAILURES
+
+
+def _canvas_of(doc):
+    """The one canvas component, wherever it sits in the root."""
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("type") == "canvas":
+                return node
+            for v in node.values():
+                r = walk(v)
+                if r is not None:
+                    return r
+        elif isinstance(node, list):
+            for v in node:
+                r = walk(v)
+                if r is not None:
+                    return r
+        return None
+    return walk(doc.get("root"))
 
 
 # ── selftest ─────────────────────────────────────────────────────────────────
@@ -435,6 +494,33 @@ def _sink_stones(doc, frac=0.55):
         raise AssertionError("found no pallet stones to move")
 
 
+
+def _set_clip(doc, shape):
+    c = _canvas_of(doc)
+    for m in c["modifiers"]:
+        if isinstance(m, dict) and "clip" in m:
+            m["clip"] = shape
+            return
+    raise AssertionError("no clip modifier to break")
+
+
+def _swap_case_order(doc):
+    c = _canvas_of(doc)
+    mods = c["modifiers"]
+    ci = next(i for i, m in enumerate(mods) if isinstance(m, dict) and "clip" in m)
+    bi = next(i for i, m in enumerate(mods) if isinstance(m, dict) and "background" in m)
+    mods[ci], mods[bi] = mods[bi], mods[ci]
+
+
+def _set_case_colour(doc, colour):
+    c = _canvas_of(doc)
+    for m in c["modifiers"]:
+        if isinstance(m, dict) and "background" in m:
+            m["background"] = colour
+            return
+    raise AssertionError("no background modifier to break")
+
+
 BREAKS = [
     ("the pallet stones sunk into the wheel, teeth running through them", _sink_stones),
     ("the motion work geared 10:1 instead of 12:1",
@@ -446,7 +532,16 @@ BREAKS = [
      lambda d: _retune(d, "esc * ", "esc * 2 * ")),
     ("the escape wheel stepping a whole pitch, doubling every hand",
      lambda d: _retune(d, "0.15707963 * (floor", "0.31415927 * (floor")),
+    ("the case asking for a circle shape, which the writer drops silently",
+     lambda d: _set_clip(d, {"type": "circle"})),
+    ("the case rounded to a squircle instead of a circle",
+     lambda d: _set_clip(d, {"type": "roundedrect", "radius": 300.0})),
+    ("the background painted before the clip, leaving the corners filled",
+     _swap_case_order),
+    ("the case black but the wheels occluded in the old ground colour",
+     lambda d: _set_case_colour(d, "#FF070B12")),
 ]
+
 
 
 def selftest():
@@ -483,7 +578,7 @@ def main():
     a = ap.parse_args()
     if a.selftest:
         return selftest()
-    print("checking", DOC.name)
+    print("checking", DOC.relative_to(ROOT))
     fails = run(json.loads(DOC.read_text()))
     if fails:
         print("\nFAIL")

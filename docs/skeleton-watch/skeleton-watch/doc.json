@@ -4,7 +4,7 @@
   "height": 720,
   "apiLevel": 7,
   "profiles": 512,
-  "contentDescription": "A complete mechanical watch movement drawn as an X-ray, built outwards from its escapement: the mainspring barrel, the going train of centre, third and fourth wheels, the lever escapement with its balance and hairspring, the motion work that divides the hours from the minutes, and a dial with three hands. Every wheel turns at the ratio of the teeth drawn on it."
+  "contentDescription": "A complete mechanical watch movement drawn as an X-ray, built outwards from its escapement: the mainspring barrel, the going train of centre, third and fourth wheels, the lever escapement with its balance and hairspring, the motion work that divides the hours from the minutes, and a dial with three hands. Every wheel turns at the ratio of the teeth drawn on it. The movement sits in a round black case clipped out of the canvas, so the corners are empty and it fits a round screen."
  },
  "root": [
   {
@@ -16,29 +16,18 @@
      {
       "type": "canvas",
       "modifiers": [
-       "fillMaxSize"
+       "fillMaxSize",
+       {
+        "clip": {
+         "type": "roundedrect",
+         "radius": 360.0
+        }
+       },
+       {
+        "background": "#FF000000"
+       }
       ],
       "commands": [
-       {
-        "paint": {
-         "ops": [
-          {
-           "color": "#FF070B12"
-          },
-          {
-           "style": "fill"
-          }
-         ]
-        }
-       },
-       {
-        "drawRect": {
-         "left": 0,
-         "top": 0,
-         "right": 720,
-         "bottom": 720
-        }
-       },
        {
         "variable": {
          "name": "t",
@@ -5240,7 +5229,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "fill"
@@ -5447,7 +5436,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5487,7 +5476,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5527,7 +5516,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5567,7 +5556,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5607,7 +5596,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5647,7 +5636,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5687,7 +5676,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5727,7 +5716,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5767,7 +5756,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5807,7 +5796,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5847,7 +5836,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5887,7 +5876,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5927,7 +5916,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -5977,7 +5966,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -6047,7 +6036,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -6117,7 +6106,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#D0070B12"
+           "color": "#D0000000"
           },
           {
            "style": "stroke"
@@ -6177,7 +6166,7 @@
         "paint": {
          "ops": [
           {
-           "color": "#FF070B12"
+           "color": "#FF000000"
           },
           {
            "style": "fill"

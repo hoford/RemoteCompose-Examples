@@ -310,8 +310,10 @@ def build():
     Bar, Min, Lev, Bal = at(g["barrel"]), at(g["minute"]), at(g["lever"]), at(g["balance"])
     mb = g["mw_module_b"]
 
-    cmds = P.frame(W, H)
-    cmds += P.time_var()
+    # No drawn ground. The case comes from modifiers on the canvas instead (see
+    # P.document), so the black is bounded by the clip and the corners stay empty
+    # rather than being painted a colour that only happens to match.
+    cmds = P.time_var()
 
     # One variable for the whole movement. Every wheel below is a multiple of it, which
     # keeps each rotate short enough to read and makes the gearing literal.
@@ -491,7 +493,10 @@ def main():
                      "train of centre, third and fourth wheels, the lever escapement "
                      "with its balance and hairspring, the motion work that divides the "
                      "hours from the minutes, and a dial with three hands. Every wheel "
-                     "turns at the ratio of the teeth drawn on it.")
+                     "turns at the ratio of the teeth drawn on it. The movement sits in a "
+                     "round black case clipped out of the canvas, so the corners are empty "
+                     "and it fits a round screen.",
+                     case=P.BG)
     out = HERE / "out" / "skeleton_watch.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, indent=1) + "\n")
