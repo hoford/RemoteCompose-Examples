@@ -55,7 +55,9 @@ Every key is optional, and a document with no `vr` string at all works too:
 | `mode` | `2d`: a flat panel in a frame. `3d`: a transparent volume | `2d` (a document that draws 3D inside a panel is still 2D: only `mode=3d` makes a free-standing 3D object) |
 | `frame` | the frame around a 2D document: `wood`, `gold`, `black`, `white`, `metal`, `bezel`, `none`, `round-chrome`, `round-brass`, `round-wood`, `round-black` | `wood` |
 | `width` | the width in metres when it opens from a QR code; the height follows the document's shape | 0.6 for 2D, 0.5 for 3D |
-| `place` | where it snaps when placed: `wall` (flat on a wall within 20 cm), `table` (standing on the table under it), `free` (stays where it is put) | `wall` for 2D, `table` for 3D |
+| `place` | where it snaps when placed: `wall` (flat on a wall within 20 cm), `table` (standing on the table under it), `floor` (standing on the floor below where it is placed, at its own `width`; can be picked up and put down elsewhere on the floor), `surface` (on the table or desk below where it is placed, else the floor; can be moved to any horizontal surface), `free` (stays where it is put) | `wall` for 2D, `table` for 3D |
+| `scene` | for a 3D document that moves itself: `panel` (the panel carries the object, drawn at the camera's look-at point) or `room` (the scene stands still in the room and the panel is a window moving over it; the app moves the camera's look-at point with the panel) | `panel` |
+| `ground` | for a `floor` or `surface` document: where the object's floor is in the frame, as a fraction of the height above the bottom edge. That line is placed on the floor or table and the strip below it reaches under the surface (transparent), so the front of the object, seen from above, is not cut off by the bottom edge | `0` (the bottom edge) |
 | `group` | the picker sorts by group, then title | `2D` or `3D` |
 | `author` | credit shown in the picker ("by …") | none |
 | `blurb` | one line shown in the picker | the document's content description |

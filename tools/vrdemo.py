@@ -28,7 +28,7 @@ DIR = os.path.join(HERE, "vrDemoDocs")
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\.rc$")
 MAX_BYTES = 5 * 1024 * 1024        # the app refuses a bigger document
 
-KEYS = {"title", "mode", "frame", "width", "place", "group", "author", "blurb"}
+KEYS = {"title", "mode", "frame", "width", "place", "scene", "ground", "group", "author", "blurb"}
 FRAMES = {"wood", "gold", "black", "white", "metal", "bezel", "none",
           "round-chrome", "round-brass", "round-wood", "round-black"}
 
@@ -109,8 +109,16 @@ def problems(kv):
     out = [f"unknown key {k!r}" for k in kv if k not in KEYS]
     if kv.get("mode", "2d") not in ("2d", "3d"):
         out.append(f"mode {kv['mode']!r} (2d or 3d)")
-    if kv.get("place", "wall") not in ("wall", "table", "free"):
-        out.append(f"place {kv['place']!r} (wall, table or free)")
+    if kv.get("place", "wall") not in ("wall", "table", "floor", "surface", "free"):
+        out.append(f"place {kv['place']!r} (wall, table, floor, surface or free)")
+    if "ground" in kv:
+        try:
+            if not 0 <= float(kv["ground"]) <= 0.9:
+                out.append(f"ground {kv['ground']} (0 to 0.9 of the height, from the bottom edge)")
+        except ValueError:
+            out.append(f"ground {kv['ground']!r} is not a number")
+    if kv.get("scene", "panel") not in ("panel", "room"):
+        out.append(f"scene {kv['scene']!r} (panel or room)")
     if "frame" in kv and kv["frame"] not in FRAMES:
         out.append(f"frame {kv['frame']!r} (one of {', '.join(sorted(FRAMES))})")
     if "width" in kv:
